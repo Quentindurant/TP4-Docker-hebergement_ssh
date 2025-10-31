@@ -1,0 +1,11 @@
+# Dockerfile.client
+FROM ubuntu:24.04
+
+RUN apt update \
+ && DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends \
+      openssh-client vim iputils-ping ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /root
+CMD ["bash"]
+
